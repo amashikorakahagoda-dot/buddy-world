@@ -6,7 +6,7 @@ import About from './pages/About';
 import Favorites from './pages/Favorites';
 import Moments from './pages/Moments';
 import Video from './pages/Video';
-import Bunny from './pages/Bunny';
+import Bunny from './pages/BuddyBaby';
 import './App.css';
 
 export default function App() {
