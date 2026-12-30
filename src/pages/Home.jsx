@@ -138,9 +138,9 @@ export default function Home({ setPage }) {
   // Video source 
   const getVideoSrc = () => {
     if (videoType === 'watch') {
-      return '/meow1.mp4';
+      return 'https://res.cloudinary.com/sbmawd4i/video/upload/v1798599628/WhatsApp_Video_2026-12-28_at_20.42.11.mp4';
     }
-    return '/meow.mp4';
+    return 'https://res.cloudinary.com/sbmawd4i/video/upload/v1798599557/WhatsApp_Video_2026-12-28_at_20.41.33.mp4';
   };
 
   const services = [
@@ -175,9 +175,9 @@ export default function Home({ setPage }) {
       {/* Meow Sound Effect */}
       <audio 
         ref={audioRef} 
-        src="/meow.mp3" 
+        src="https://res.cloudinary.com/sbmawd4i/video/upload/v1798599785/dragon-studio-cat-meow-401729.mp3" 
         preload="auto"
-        onError={() => console.log("❌ Audio file load error! Check /public/meow.mp3")}
+        onError={() => console.log("❌ Audio file load error! Check /https://res.cloudinary.com/sbmawd4i/video/upload/v1798599785/dragon-studio-cat-meow-401729.mp3")}
       />
 
       <div className="hero">

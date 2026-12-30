@@ -9,28 +9,28 @@ export default function Video({ setPage }) {
       title: "Buddy on the Tree",
       desc: "Buddy climbing and swinging on the tree — the little boss loves it! 🌳",
       thumb: "/gallery/6.jpeg",
-      src: "/gallery/vie.mp4",
+      src: "https://res.cloudinary.com/sbmawd4i/video/upload/v1798599498/WhatsApp_Video_2026-12-29_at_16.03.47.mp4",
       tag: "🌳 Tree Climbing"
     },
      {
       title: "Buddy Swinging on Branches",
       desc: "Watch Buddy play on the tree branches — so cute! 🐱",
       thumb: "/gallery/7.jpeg",
-      src: "/gallery/buddy.mp4",
+      src: "https://res.cloudinary.com/sbmawd4i/video/upload/v1798599190/WhatsApp_Video_2026-12-29_at_16.03.47_1.mp4",
       tag: "🌿 Swinging"
     },
     {
       title: "Nap Time",
       desc: "18 hours of beauty sleep",
       thumb: "/gallery/10.jpeg",
-      src: "/meow.mp4",
+      src: "https://res.cloudinary.com/sbmawd4i/video/upload/v1798599557/WhatsApp_Video_2026-12-28_at_20.41.33.mp4",
       tag: "😴 Sleepy"
     },
     {
       title: "Buddy's Best Moments",
       desc: "A collection of Buddy's cutest photos — made with love 🐱",
       thumb: "/gallery/12.jpeg",
-      src: "/meow1.mp4",
+      src: "https://res.cloudinary.com/sbmawd4i/video/upload/v1798599628/WhatsApp_Video_2026-12-28_at_20.42.11.mp4",
       tag: "📸 Photo Slideshow"
     },
     
