@@ -5,8 +5,11 @@ export default function Footer({ setPage }) {
     <footer className="footer-section">
       <div className="footer-container">
         
-        {/* වම් පැත්ත - ලොකු Heading + Social Icons */}
+        {/* Left - Brand & Socials */}
         <div className="footer-col footer-col-brand">
+          <div className="footer-brand-logo">
+            <span>🐾</span> Buddy World
+          </div>
           <h2 className="footer-heading">
             The Cutest Little Boss<br />
             Of Our House
@@ -20,43 +23,53 @@ export default function Footer({ setPage }) {
           </div>
         </div>
 
-        {/* මැද පැත්ත - Contact */}
+        {/* Middle - Contact */}
         <div className="footer-col">
           <h3 className="footer-title">Contact</h3>
           <ul className="footer-contact-list">
-            <li>buddy@meow.com</li>
-            <li>0767156463</li>
-            <li>71/3 Henegama,</li>
-            <li>Harankahawa, Kandy</li>
+            <li>
+              <span className="footer-contact-icon">📧</span>
+              <a href="mailto:buddy@meow.com">buddy@meow.com</a>
+            </li>
+            <li>
+              <span className="footer-contact-icon">📱</span>
+              <a href="tel:0767156463">076 715 6463</a>
+            </li>
+            <li>
+              <span className="footer-contact-icon">📍</span>
+              <span>71/3 Henegama,<br />Harankahawa, Kandy</span>
+            </li>
           </ul>
         </div>
 
-        {/* දකුණු පැත්ත - Quick Link */}
+        {/* Right - Quick Links */}
         <div className="footer-col">
-          <h3 className="footer-title">Quick Link</h3>
+          <h3 className="footer-title">Quick Links</h3>
           <ul className="footer-link-list">
+            <li><button onClick={() => setPage('home')}>Home</button></li>
             <li><button onClick={() => setPage('about')}>About Buddy</button></li>
-            <li><button onClick={() => setPage('services')}>Services</button></li>
             <li><button onClick={() => setPage('favorites')}>Favourite Things</button></li>
             <li><button onClick={() => setPage('moments')}>Moments</button></li>
+            <li><button onClick={() => setPage('gallery')}>Gallery</button></li>
+            <li><button onClick={() => setPage('video')}>Video</button></li>
             <li><button onClick={() => setPage('contact')}>Contact Us</button></li>
           </ul>
         </div>
 
       </div>
 
-      {/* පහළ Copyright Bar - රූපයේ වගේම */}
+      {/* Bottom Copyright Bar */}
       <div className="footer-bottom">
         <p className="footer-copyright">
-          Copyright © 2026 Buddy. All Rights Reserved.
+          Copyright © 2026 <b>Buddy</b>. All Rights Reserved.
         </p>
         
-        <div className="footer-bottom-links">
-          <a href="#privacy">Privacy & Policy</a>
-          <a href="#terms">Terms</a>
-          <a href="#about">About us</a>
-          <a href="#faq">FAQ</a>
-        </div>
+       <div className="footer-bottom-links">
+  <a href="#privacy" onClick={(e) => { e.preventDefault(); setPage('privacy'); }}>Privacy & Policy</a>
+  <a href="#terms" onClick={(e) => { e.preventDefault(); setPage('terms'); }}>Terms</a>
+  <a href="#about" onClick={(e) => { e.preventDefault(); setPage('about'); }}>About Us</a>
+  <a href="#faq" onClick={(e) => { e.preventDefault(); setPage('faq'); }}>FAQ</a>
+</div>
       </div>
     </footer>
   );

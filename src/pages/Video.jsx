@@ -1,10 +1,30 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Footer from '../Footer';
 
 export default function Video({ setPage }) {
   const [selectedVideo, setSelectedVideo] = useState(null);
+  const [uploadedVideos, setUploadedVideos] = useState([]);
 
-  const videos = [
+  // ✅ Admin එකෙන් upload කරන videos load කරන්න
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('buddy-videos') || '[]');
+      setUploadedVideos(
+        saved.map((v) => ({
+          title: v.title || 'Buddy Video',
+          desc: 'Uploaded by Admin',
+          thumb: '/gallery/6.jpeg',
+          src: v.url || v.imageUrl,
+          tag: '🎬 Admin Upload'
+        }))
+      );
+    } catch (e) {
+      console.error('Failed to load uploaded videos:', e);
+    }
+  }, []);
+
+  // ✅ Base videos (static)
+  const baseVideos = [
     {
       title: "Buddy on the Tree",
       desc: "Buddy climbing and swinging on the tree — the little boss loves it! 🌳",
@@ -12,7 +32,7 @@ export default function Video({ setPage }) {
       src: "https://res.cloudinary.com/sbmawd4i/video/upload/v1798599498/WhatsApp_Video_2026-12-29_at_16.03.47.mp4",
       tag: "🌳 Tree Climbing"
     },
-     {
+    {
       title: "Buddy Swinging on Branches",
       desc: "Watch Buddy play on the tree branches — so cute! 🐱",
       thumb: "/gallery/7.jpeg",
@@ -32,9 +52,11 @@ export default function Video({ setPage }) {
       thumb: "/gallery/12.jpeg",
       src: "https://res.cloudinary.com/sbmawd4i/video/upload/v1798599628/WhatsApp_Video_2026-12-28_at_20.42.11.mp4",
       tag: "📸 Photo Slideshow"
-    },
-    
+    }
   ];
+
+  // ✅ Uploaded + Base videos
+  const videos = [...uploadedVideos, ...baseVideos];
 
   return (
     <div className="video-page">
@@ -60,7 +82,13 @@ export default function Video({ setPage }) {
               onClick={() => setSelectedVideo(v)}
             >
               <div className="video-thumb-wrapper">
-                <img src={v.thumb} alt={v.title} className="video-thumb" />
+                <video
+                  src={v.src}
+                  className="video-thumb"
+                  muted
+                  loop
+                  playsInline
+                />
                 <div className="video-play-btn">▶</div>
               </div>
               <div className="video-card-info">
